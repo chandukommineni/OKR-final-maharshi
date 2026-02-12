@@ -55,8 +55,29 @@ PORT=3001
 pnpx prisma generate
 pnpx prisma db push
 ```
+5.ER Diagram for the database schema:
+```mermaid
+erDiagram
+    OBJECTIVE ||--o{ KEY_RESULT : has
 
-5. Start the backend server:
+    OBJECTIVE {
+        int id
+        string title
+        datetime createdAt
+    }
+
+    KEY_RESULT {
+        int id
+        int progress
+        boolean isCompleted
+        string description
+        int objectiveId
+        datetime createdAt
+    }
+
+
+```
+6 . Start the backend server:
 
 ```bash
 pnpm run start:dev
